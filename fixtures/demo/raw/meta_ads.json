@@ -1,0 +1,80 @@
+{
+  "ingestedAt": "2026-05-01T09:35:00.000Z",
+  "sourceType": "screenshots",
+  "source": "screenshots",
+  "processedFiles": [
+    "ad-long-wick.png",
+    "ad-subscription.png",
+    "ad-letters.png"
+  ],
+  "ads": [
+    {
+      "source": "ad-long-wick.png",
+      "headline": "A game about a lighthouse keeper. 56 pages. One sitting.",
+      "primary_text": "The Long Wick is a solo journaling game by Mira Hollett. You return to a beacon that has been dark for thirty years. You bring a notebook and a single d20. Three hours later, you have a record of what you found.",
+      "cta": "Order the book",
+      "format": "static_image",
+      "visual_description": "Riso-print on candlelight cream. A single lit candle, a closed notebook, a d20. Ember-rust accent. Title set in old-style figures.",
+      "apparent_objective": "conversions — direct book sale",
+      "hooks_used": [
+        "Concrete specifics as the headline (56 pages, one sitting)",
+        "Refuses category vocabulary in favor of literary description"
+      ],
+      "value_props_highlighted": [
+        "Playable in a single sitting",
+        "Designer credited by name",
+        "Book as artifact"
+      ],
+      "voice_signals": [
+        "Second-person ('You return...')",
+        "Sentence fragments used deliberately",
+        "Designer name in the second sentence, not buried in footer"
+      ]
+    },
+    {
+      "source": "ad-subscription.png",
+      "headline": "Four books a year. One new title, one out-of-print reprint.",
+      "primary_text": "The Long Table is our quarterly. Each season ships one new solo journaling game and one out-of-print title we couldn't keep on the shelf. No bonus PDFs. No locked content. Just two books, mailed in a kraft envelope.",
+      "cta": "Subscribe to The Long Table",
+      "format": "static_image",
+      "visual_description": "Top-down photograph-quality riso of a kraft envelope with two books visible, candle to the side. Hands stamping the envelope, no face shown.",
+      "apparent_objective": "subscription acquisition",
+      "hooks_used": [
+        "Lists what the subscription is NOT (no bonus PDFs, no locked content) as a credibility move",
+        "Specific cadence and contents as the headline"
+      ],
+      "value_props_highlighted": [
+        "Quarterly cadence — slow and intentional",
+        "Reprints out-of-print titles",
+        "Physical artifact, no digital extras"
+      ],
+      "voice_signals": [
+        "Defines the offering by negation",
+        "Uses 'kraft envelope' as a deliberate sensory detail",
+        "Refuses 'exclusive,' 'members-only' framing"
+      ]
+    },
+    {
+      "source": "ad-letters.png",
+      "headline": "A reader in Halifax wrote us seven pages about playing.",
+      "primary_text": "We publish reader letters in full. No star ratings, no quote pulls. The full pages, scanned. Read them at /letters and decide for yourself whether the books are doing what we say they are doing.",
+      "cta": "Read the letters",
+      "format": "static_image",
+      "visual_description": "Riso-print of a stack of typed-and-handwritten letter pages, slightly fanned out on a cream desk. Ember-rust ink. No people.",
+      "apparent_objective": "consideration — page traffic to /letters as social proof",
+      "hooks_used": [
+        "Specific reader detail (city, page count) as the headline",
+        "Counter-positions against star ratings"
+      ],
+      "value_props_highlighted": [
+        "Long-form reader correspondence as social proof",
+        "Letters in full, no quote pulls"
+      ],
+      "voice_signals": [
+        "Treats prospective customers as discerning, not as conversion targets",
+        "Letters get six slides; the brand's ad copy is two paragraphs",
+        "'Decide for yourself' — explicit anti-marketing voice"
+      ]
+    }
+  ]
+}

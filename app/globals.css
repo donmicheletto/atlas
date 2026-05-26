@@ -1,0 +1,764 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ──────────────────────────────────────────────────────────────────────
+   ATLAS DESIGN SYSTEM — final, from Claude Design
+   Warm off-white ground, ink black, single coral accent. Depth comes
+   from a layered shadow stack on a single white surface. Geist (sans)
+   and Geist Mono carry typography; wordmarks scale with viewport.
+
+   Tokens are the source of truth. Components consume them; nothing
+   else in the codebase should reach for a raw hex value.
+   ────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── PALETTE ────────────────────────────────────────────────────── */
+  --base:            #F5F4F0;   /* warm off-white ground */
+  --surface:         #FFFFFF;   /* card / panel surface */
+  --hairline:        #E5E3DE;   /* 1px structural rule */
+  --hairline-soft:   #ECEAE4;   /* quieter divider */
+  --ink-1:           #14140F;   /* major type, active state */
+  --ink-2:           #5C5C56;   /* body prose, secondary text */
+  --ink-3:           #94948D;   /* metadata, hints, placeholder */
+  --coral:           #FF5A45;   /* the only accent — buttons, marks */
+  --coral-ink:       #C73B28;   /* coral text on a non-coral ground */
+
+  /* ── RADII ──────────────────────────────────────────────────────── */
+  --r-card:          16px;
+  --r-btn:           12px;
+  --r-input:         10px;
+
+  /* ── SHADOW STACK ──────────────────────────────────────────────────
+     Layered shadows do the work that borders would in a flatter system.
+     Five resting depths plus a coral-tinted glow for the primary CTA. */
+  --shadow-rest:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    0 1px 0 rgba(20,20,15,0.02),
+    0 2px 4px rgba(20,20,15,0.04),
+    0 8px 16px rgba(20,20,15,0.05),
+    0 24px 48px rgba(20,20,15,0.04);
+  --shadow-hover:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    0 1px 0 rgba(20,20,15,0.03),
+    0 4px 8px rgba(20,20,15,0.05),
+    0 16px 28px rgba(20,20,15,0.07),
+    0 32px 64px rgba(20,20,15,0.05);
+  --shadow-flat:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    0 1px 2px rgba(20,20,15,0.04),
+    0 2px 6px rgba(20,20,15,0.04);
+  --shadow-button:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    0 1px 0 rgba(20,20,15,0.03),
+    0 2px 4px rgba(20,20,15,0.05),
+    0 6px 12px rgba(20,20,15,0.05);
+  --shadow-button-hover:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    0 2px 4px rgba(20,20,15,0.05),
+    0 10px 18px rgba(20,20,15,0.08),
+    0 18px 36px rgba(20,20,15,0.05);
+  --shadow-coral:
+    inset 0 1px 0 rgba(255,255,255,0.30),
+    0 1px 0 rgba(120,20,10,0.10),
+    0 2px 4px rgba(255,90,69,0.18),
+    0 8px 16px rgba(255,90,69,0.22),
+    0 18px 36px rgba(255,90,69,0.18);
+  --shadow-coral-hover:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    0 2px 4px rgba(255,90,69,0.22),
+    0 12px 22px rgba(255,90,69,0.30),
+    0 24px 48px rgba(255,90,69,0.22);
+
+  /* ── MOTION ─────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(.2,.7,.2,1);
+
+  /* ── TYPEFACES ──────────────────────────────────────────────────── */
+  /* next/font sets --font-geist and --font-geist-mono in app/layout.tsx. */
+  --font-sans: var(--font-geist, "Geist"), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, "Geist Mono"),
+               ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ── SHADCN BRIDGES ─────────────────────────────────────────────────
+     shadcn primitives still expect these names. Atlas tokens are the
+     source of truth; this block only mirrors them so any stray primitive
+     doesn't fall back to its built-in palette. */
+  --background:           var(--base);
+  --foreground:           var(--ink-1);
+  --card:                 var(--surface);
+  --card-foreground:      var(--ink-1);
+  --popover:              var(--surface);
+  --popover-foreground:   var(--ink-1);
+  --primary:              var(--ink-1);
+  --primary-foreground:   var(--surface);
+  --secondary:            var(--surface);
+  --secondary-foreground: var(--ink-1);
+  --muted:                var(--hairline-soft);
+  --muted-foreground:     var(--ink-3);
+  --accent:               var(--coral);
+  --accent-foreground:    #FFFFFF;
+  --destructive:          var(--coral);
+  --border:               var(--hairline);
+  --input:                var(--hairline);
+  --ring:                 var(--ink-1);
+  --radius:               var(--r-btn);
+
+  --sidebar:                    var(--base);
+  --sidebar-foreground:         var(--ink-1);
+  --sidebar-primary:            var(--coral);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:             var(--surface);
+  --sidebar-accent-foreground:  var(--ink-1);
+  --sidebar-border:             var(--hairline-soft);
+  --sidebar-ring:               var(--ink-1);
+
+  --chart-1: var(--ink-1);
+  --chart-2: var(--ink-2);
+  --chart-3: var(--ink-3);
+  --chart-4: var(--coral);
+  --chart-5: var(--hairline);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-sidebar-ring:                 var(--sidebar-ring);
+  --color-sidebar-border:               var(--sidebar-border);
+  --color-sidebar-accent-foreground:    var(--sidebar-accent-foreground);
+  --color-sidebar-accent:               var(--sidebar-accent);
+  --color-sidebar-primary-foreground:   var(--sidebar-primary-foreground);
+  --color-sidebar-primary:              var(--sidebar-primary);
+  --color-sidebar-foreground:           var(--sidebar-foreground);
+  --color-sidebar:                      var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring:        var(--ring);
+  --color-input:       var(--input);
+  --color-border:      var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-accent:               var(--accent);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-muted:                var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-primary:              var(--primary);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-popover:              var(--popover);
+  --color-card-foreground:      var(--card-foreground);
+  --color-card:                 var(--card);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: var(--r-btn);
+  --radius-xl: var(--r-card);
+  --radius-2xl: var(--r-card);
+  --radius-3xl: var(--r-card);
+  --radius-4xl: var(--r-card);
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   BASE
+   Geist on the warm off-white ground. The atmospheric daylight gradient
+   sits fixed behind everything via body::before so it stays under the
+   scroll. The #app wrapper lives at z-index 1 so the gradient reads
+   through hairlines without showing through content.
+   ────────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  * { @apply border-border outline-ring/50; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* TopBar is 56px sticky; offset anchor targets so they don't get
+     hidden under it. Applied to every heading so contents-rail jumps
+     and any other in-page anchor lands cleanly. */
+  h1, h2, h3, h4, h5, h6 { scroll-margin-top: 72px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--ink-1);
+    background: var(--base);
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Atmospheric daylight from above — fixed behind everything. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #FFFFFF 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(80% 50% at 50% 100%, rgba(20,20,15,0.025) 0%, rgba(0,0,0,0) 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--ink-1);
+    outline-offset: 2px;
+  }
+
+  ::selection { background: var(--coral); color: #FFFFFF; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20,20,15,0.18);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(20,20,15,0.32);
+    background-clip: padding-box;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY HELPERS
+   ────────────────────────────────────────────────────────────────────── */
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "ss01", "ss02";
+}
+.ital { font-style: italic; font-feature-settings: "ss01"; }
+
+.micro {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   APP CHROME
+   ────────────────────────────────────────────────────────────────────── */
+
+#app { position: relative; z-index: 1; min-height: 100vh; }
+
+.topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  /* At-rest treatment: light gradient, gentle blur. The page top has
+     nothing scrolling behind the bar, so this can stay translucent. */
+  background: linear-gradient(180deg, rgba(245,244,240,0.92) 0%, rgba(245,244,240,0.72) 100%);
+  backdrop-filter: saturate(140%) blur(0.5px);
+  -webkit-backdrop-filter: saturate(140%) blur(0.5px);
+  border-bottom: 1px solid var(--hairline-soft);
+  z-index: 50;
+  transition:
+    background 160ms var(--ease),
+    backdrop-filter 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+/* Holding-tabs state — kicks in via :has() the instant
+   BrandTabsBar's portal flips its .is-active class. Heavier surface
+   so the Codex / marketing / deck content scrolling underneath is no
+   longer legible behind the Back link and tabs. */
+.topbar:has(.topbar-brand-content.is-active) {
+  background: rgba(245, 244, 240, 0.96);
+  backdrop-filter: saturate(150%) blur(10px);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  box-shadow: 0 2px 8px rgba(20, 20, 15, 0.05);
+}
+.topbar .wordmark {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+.topbar .wordmark::before {
+  content: "·";
+  color: var(--coral);
+  margin-right: 8px;
+  font-size: 22px;
+  line-height: 0;
+  position: relative;
+  top: 2px;
+}
+.topbar .settings-link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  text-transform: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 6px 0;
+  text-decoration: none;
+}
+.topbar .settings-link:hover { color: var(--ink-1); }
+
+/* ──────────────────────────────────────────────────────────────────────
+   SHELL — sidebar + main column
+   The persistent left rail rides 220px under the 56px topbar. Page
+   content lives in the 1fr column.
+   ────────────────────────────────────────────────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 56px);
+}
+.shell-main { min-width: 0; }
+
+.rail {
+  border-right: 1px solid var(--hairline-soft);
+  padding: 28px 18px;
+  position: sticky;
+  top: 56px;
+  align-self: start;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.rail .rail-label {
+  padding: 0 12px 14px;
+}
+.rail .rail-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  font-size: 15px;
+  color: var(--ink-2);
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  user-select: none;
+  text-decoration: none;
+}
+.rail .rail-item:hover {
+  background: rgba(20, 20, 15, 0.03);
+  color: var(--ink-1);
+}
+.rail .rail-item.active {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+.rail .rail-item.active::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--coral);
+  border-radius: 2px;
+}
+.rail .rail-section + .rail-section {
+  margin-top: 22px;
+}
+.rail .rail-new {
+  margin-top: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ink-3);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+  letter-spacing: -0.005em;
+}
+.rail .rail-new:hover {
+  color: var(--ink-1);
+  background: rgba(20, 20, 15, 0.03);
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   PAGE CONTAINER
+   ────────────────────────────────────────────────────────────────────── */
+.page {
+  padding: 56px 64px 96px;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   CARDS & MATERIAL
+   ────────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-rest);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+  position: relative;
+}
+.card.hoverable { cursor: pointer; }
+.card.hoverable:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.card.hoverable:active { transform: translateY(0); box-shadow: var(--shadow-flat); }
+.card.flat { box-shadow: var(--shadow-flat); }
+.card.dashed {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--hairline);
+}
+.card.dashed:hover {
+  border-color: var(--ink-3);
+  background: rgba(255,255,255,0.5);
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   BUTTONS
+   ────────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: var(--r-btn);
+  border: none;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-button);
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 160ms var(--ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-button-hover); }
+.btn:active { transform: translateY(0); box-shadow: var(--shadow-flat); }
+.btn:disabled { cursor: not-allowed; opacity: 0.5; transform: none; box-shadow: var(--shadow-flat); }
+.btn.lg { height: 64px; font-size: 18px; padding: 0 32px; }
+.btn.coral {
+  background: var(--coral);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-coral);
+}
+.btn.coral:hover { box-shadow: var(--shadow-coral-hover); }
+.btn.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.btn.ghost:hover { transform: none; box-shadow: none; color: var(--ink-1); }
+.btn.ghost:hover .underline { border-color: var(--ink-1); }
+.btn .underline { border-bottom: 1px solid var(--ink-3); padding-bottom: 1px; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; border: none; background: transparent; cursor: pointer;
+  color: var(--ink-2);
+}
+.icon-btn:hover { background: rgba(20,20,15,0.05); color: var(--ink-1); }
+
+/* ──────────────────────────────────────────────────────────────────────
+   TABS — individual tab item styles. The horizontal tab row lives
+   inside .brand-tabs-bar (see below).
+   ────────────────────────────────────────────────────────────────────── */
+.tab {
+  position: relative;
+  padding: 16px 22px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--ink-3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+}
+.tab:hover { color: var(--ink-2); }
+.tab.active { color: var(--ink-1); }
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 22px; right: 22px; bottom: -1px;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 2px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   BRAND TABS — natural-position row below the page title chrome.
+   Renders in normal flow. When the user scrolls past it, the same
+   Back link + nav are mirrored into the TopBar's #topbar-brand-slot
+   via portal (see BrandTabsBar.tsx). The natural row itself stays in
+   place and scrolls away normally.
+   ────────────────────────────────────────────────────────────────────── */
+.brand-tabs-bar {
+  margin: 0 -64px 36px;
+  padding: 0 64px;
+  background: transparent;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.brand-tabs-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  min-height: 56px;
+}
+.brand-back-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: color 160ms var(--ease);
+  white-space: nowrap;
+}
+.brand-back-link:hover { color: var(--ink-1); }
+.brand-back-link-label {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 1px;
+}
+.brand-tabs-nav {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   TOPBAR BRAND SLOT — the placeholder inside TopBar that holds the
+   portal-mirrored Back + tabs once the user scrolls past the natural
+   row. `.topbar-brand-content` is always rendered at full layout
+   width on brand routes (so the wordmark and Settings positions don't
+   shift) and uses opacity + pointer-events to fade in.
+   ────────────────────────────────────────────────────────────────────── */
+.topbar-brand-slot {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  min-width: 0;
+}
+.topbar-brand-content {
+  /* Hard show/hide via display — no opacity transition. The IO toggles
+     .is-active the instant the natural bar leaves the viewport-minus-
+     topbar zone, and we want the in-topbar copy to appear in the same
+     frame so the two tab rows are never visible together. */
+  display: none;
+  align-items: stretch;
+  gap: 28px;
+}
+.topbar-brand-content.is-active {
+  display: flex;
+}
+.topbar-brand-content .brand-back-link {
+  align-self: center;
+}
+.topbar-brand-content .brand-tabs-nav {
+  align-items: flex-end;
+}
+.topbar-brand-content .tab {
+  padding: 16px 16px;
+  font-size: 15px;
+}
+.topbar-brand-content .tab.active::after {
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+}
+
+@media (max-width: 1200px) {
+  .topbar-brand-content { gap: 18px; }
+  .topbar-brand-content .tab { padding: 16px 12px; font-size: 14px; }
+  .topbar-brand-content .tab.active::after { left: 12px; right: 12px; }
+}
+@media (max-width: 900px) {
+  .brand-back-link-label { display: none; }
+  .brand-tabs-bar-inner { gap: 18px; }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   INPUTS — underlined editorial style
+   ────────────────────────────────────────────────────────────────────── */
+.field-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+  font-weight: 500;
+  display: block;
+}
+.input-underline {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  padding: 8px 0 12px;
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--ink-1);
+  letter-spacing: -0.012em;
+  transition: border-color 160ms var(--ease);
+  border-radius: 0;
+}
+.input-underline:focus { outline: none; border-color: var(--ink-1); }
+.input-underline::placeholder { color: var(--ink-3); }
+
+/* ──────────────────────────────────────────────────────────────────────
+   HERO + DISPLAY TYPOGRAPHY
+   ────────────────────────────────────────────────────────────────────── */
+h1.hero {
+  font-size: 144px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin: 0;
+  color: var(--ink-1);
+}
+h1.page-title {
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0;
+  color: var(--ink-1);
+}
+h1.lg-title {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--ink-1);
+}
+h2.section {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--ink-1);
+}
+
+.lede {
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin: 0;
+  letter-spacing: -0.012em;
+}
+.body {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  letter-spacing: -0.005em;
+}
+.body-lg {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  letter-spacing: -0.008em;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   MISC
+   ────────────────────────────────────────────────────────────────────── */
+hr.hairline { border: none; border-top: 1px solid var(--hairline-soft); margin: 0; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+
+.diagram-frame {
+  background: var(--base);
+  border-radius: 10px;
+  border: 1px solid var(--hairline-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   ANIMATIONS
+   ────────────────────────────────────────────────────────────────────── */
+.pulse-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 22px;
+  background: var(--ink-1);
+  vertical-align: -4px;
+  margin-left: 2px;
+  animation: pulse 1.05s steps(2) infinite;
+}
+@keyframes pulse { 50% { opacity: 0; } }
+
+.fade-in { animation: fadeIn 260ms var(--ease); }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+  .pulse-cursor { animation: none; }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   FOOTER — the quiet bottom strip on the home + settings pages
+   ────────────────────────────────────────────────────────────────────── */
+footer.app-footer {
+  border-top: 1px solid var(--hairline-soft);
+  padding: 28px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink-3);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+footer.app-footer a { color: var(--ink-3); text-decoration: none; }
+footer.app-footer a:hover { color: var(--ink-1); }

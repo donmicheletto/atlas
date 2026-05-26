@@ -1,0 +1,57 @@
+{
+  "ingestedAt": "2026-05-01T09:15:00.000Z",
+  "documents": [
+    {
+      "source": "lantern-wick-press-style-guide-2026.pdf",
+      "type": "pdf",
+      "extracted": {
+        "brand_voice": {
+          "descriptors": ["literary", "intimate", "second-person", "patient"],
+          "sample_phrasings": [
+            "Light the wick. Open the journal. Roll the die.",
+            "This is not a fantasy game. It is a quiet game.",
+            "You are the player and the protagonist. There is no GM.",
+            "Some prompts will ask you to stop and sit with them. Sit with them."
+          ],
+          "attitude": "Calm, considered, treats the player as a collaborator and a literary reader, not a consumer. Refuses the language of 'epic adventures' and 'leveling up'."
+        },
+        "visual_identity": {
+          "colors": [
+            { "name": "ink black", "hex": "#1A1814" },
+            { "name": "candlelight cream", "hex": "#F5EFE0" },
+            { "name": "ember rust", "hex": "#A4441C" }
+          ],
+          "typography": "Garamond-family serifs for body copy; a single brush-drawn display face for titles. Numbers always set in old-style figures. Pages feel like a 1950s field journal.",
+          "imagery": "Single-color riso-print illustrations (cream + rust on black, or rust on cream). Subjects: lit candles, open notebooks, single hands holding pens or dice, weathered objects. No photography of faces. No digital art. No fantasy iconography (no dragons, no swords, no wizard hats)."
+        },
+        "target_audience": "Adults 28–45 who already journal or want to. Many are tabletop RPG curious but intimidated by group play. Readers of literary fiction. People who buy small-press chapbooks and pay extra for letterpress.",
+        "positioning": "Solo journaling RPGs as a literary practice, not a gaming hobby. The book is the experience; the dice are the prompt-randomizer; the journal is the artifact.",
+        "mission_values": [
+          "One game per book, never compilations",
+          "Every game must be playable in a single sitting under three hours",
+          "Designers are credited on the cover, like authors",
+          "No DLC, no expansions, no Patreon-locked content"
+        ],
+        "messaging_pillars": [
+          "Quietness as a feature, not a limitation",
+          "The book is the game",
+          "Journaling is the play"
+        ],
+        "do_use": [
+          "Second-person prompts",
+          "Sentence fragments. Like this.",
+          "The candle, the notebook, the die as recurring images",
+          "Author/designer attribution by name",
+          "Plain-language game mechanics"
+        ],
+        "dont_use": [
+          "'Epic', 'adventure', 'quest', 'campaign'",
+          "Fantasy clichés (dragons, taverns, dungeons)",
+          "'Level up', 'XP', 'grind', any video-game-borrowed verbs",
+          "Stock photography of dice or game tables",
+          "FOMO copy ('limited edition!', 'while supplies last')"
+        ]
+      }
+    }
+  ]
+}

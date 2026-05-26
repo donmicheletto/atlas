@@ -1,0 +1,73 @@
+{
+  "ingestedAt": "2026-05-01T09:30:00.000Z",
+  "posts": [
+    {
+      "source": "ig-lighthouse-keeper.png",
+      "extracted": {
+        "post_type": "feed_post",
+        "caption": "New title: The Long Wick. A solo journaling game about a lighthouse keeper returning to a beacon that has been dark for thirty years. Designed by Mira Hollett. 56 pages, ink-black cover, single d20, one notebook. Three hours, one sitting.",
+        "visual_description": "Riso-print illustration on cream stock. A single lit candle, a closed notebook bound in cord, a d20 resting on the notebook. Ember-rust ink on candlelight cream. No people.",
+        "themes": ["new release announcement", "designer attribution", "object as subject"],
+        "hashtags": ["#solorpg", "#journalingame"],
+        "ctas": ["Read the first chapter"],
+        "voice_signals": [
+          "Names the designer in the second sentence",
+          "Treats the spec sheet — pages, mechanics, sitting length — as the headline",
+          "Refuses standard launch-day hype vocabulary"
+        ],
+        "engagement_signals": { "likes": 1840, "comments": 92 }
+      }
+    },
+    {
+      "source": "ig-quiet-game-story.png",
+      "extracted": {
+        "post_type": "story",
+        "caption": "This is not a fantasy game. It is a quiet game.",
+        "visual_description": "Plain ink-black background. Cream serif text. A single ember-rust underline beneath 'quiet game.' No image, no further copy.",
+        "themes": ["positioning", "category rejection", "manifesto"],
+        "hashtags": [],
+        "ctas": [],
+        "voice_signals": [
+          "Defines the brand by what it is NOT",
+          "Single sentence as the whole post",
+          "No call to action"
+        ],
+        "engagement_signals": null
+      }
+    },
+    {
+      "source": "ig-mira-letter-carousel.png",
+      "extracted": {
+        "post_type": "carousel",
+        "caption": "A letter from a reader in Halifax about playing Notebook by the Lake on the night her father died. Slide 1: the envelope. Slide 2–4: the letter, three pages. Slide 5: where to read more.",
+        "visual_description": "Carousel of five photographic-quality riso-prints. Slide 1 shows a handwritten envelope on a cream desk. Slides 2–4 show typed letter pages with handwritten margin notes. Slide 5 returns to the candle motif with a CTA.",
+        "themes": ["reader correspondence", "emotional weight", "long-form testimonial"],
+        "hashtags": ["#solorpg"],
+        "ctas": ["Read the letters"],
+        "voice_signals": [
+          "Treats reader letters as content worth six slides",
+          "Names the city, withholds the surname (chosen by the reader)",
+          "Refuses to flatten an emotional review into a star rating"
+        ],
+        "engagement_signals": { "likes": 3210, "comments": 184 }
+      }
+    },
+    {
+      "source": "ig-print-room-reel.png",
+      "extracted": {
+        "post_type": "reel",
+        "caption": "Twenty seconds inside Risograph & Co., Toronto. Press operator: Yuki Tanaka. Ember-rust drum, second pass. Covers for The Long Wick, run of 600.",
+        "visual_description": "Static-frame reel: close-up of riso drum spinning, then a print being pulled, then the stacked covers on a cream tray. Hands only. No music, only the rhythm of the press.",
+        "themes": ["production transparency", "named collaborator", "physical artifact"],
+        "hashtags": ["#riso", "#smallpress"],
+        "ctas": ["Pre-order The Long Wick"],
+        "voice_signals": [
+          "Names the print shop and the press operator",
+          "Spec details: 'run of 600' — finite, not 'limited edition'",
+          "Audio is the press, not narration"
+        ],
+        "engagement_signals": { "likes": 2104, "comments": 71, "views": 28400 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "ingestedAt": "2026-05-01T09:20:00.000Z",
+  "url": "https://lanternwickpress.example",
+  "rawTextLength": 3680,
+  "extracted": {
+    "products_services": "Small-press solo journaling RPGs. Six titles in catalog. Each is a printed and bound book under 64 pages, sold individually. Also: a quarterly subscription, 'The Long Table,' that ships one new title plus one out-of-print reprint per season.",
+    "value_propositions": [
+      "Playable in a single sitting",
+      "No GM, no other players required",
+      "Designer credited on the cover",
+      "Books, not PDFs — the artifact matters",
+      "Plain English mechanics; the rules are short"
+    ],
+    "target_audience_signals": "Site assumes the reader knows what a d20 is and what 'solo RPG' means. Doesn't explain. References specific other small-press games by name ('if you liked Notebook by the Lake, you'll want this').",
+    "voice_tone": {
+      "style": "Quiet, literary, second-person where possible. Sentences end. No exclamation points anywhere on the site.",
+      "sample_phrases": [
+        "Light the wick. Open the journal. Roll the die.",
+        "This is a game about a lighthouse that has been abandoned for thirty years and you are the keeper coming back to it.",
+        "Three hours. One sitting. One notebook.",
+        "We don't make adventures. We make rooms."
+      ]
+    },
+    "messaging_themes": [
+      "Solo play as a literary practice",
+      "Book as artifact",
+      "Quiet as the genre",
+      "Designer attribution by name"
+    ],
+    "social_proof_patterns": "A single rotating quote at the bottom of the home page, attributed by full name and city. No five-star ratings. No 'as seen in' logo bar. A separate '/letters' page collects longer reader letters, presented like a printed correspondence column.",
+    "ctas_observed": [
+      "Read the first chapter",
+      "Order the book",
+      "Subscribe to The Long Table",
+      "Read the letters"
+    ],
+    "notable_pages": ["/letters", "/designers", "/the-long-table"]
+  }
+}

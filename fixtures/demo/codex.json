@@ -1,0 +1,155 @@
+{
+  "brand_name": "Lantern Wick Press",
+  "one_line_positioning": "A small press publishing solo journaling RPGs as literary objects — one game per book, playable in a single sitting, where the book is the experience and the journal is the artifact.",
+  "audience": {
+    "primary": "Adults 28–45 who already journal or want to, read literary fiction, and buy small-press chapbooks. Tabletop-curious but intimidated by group play; comfortable with terms like 'd20' and 'solo RPG' without explanation.",
+    "secondary": "Existing solo RPG players seeking quieter, less fantasy-coded experiences; collectors of riso-printed and letterpress small-press editions; gift-buyers shopping for writers and readers."
+  },
+  "voice": {
+    "descriptors": [
+      "literary",
+      "intimate",
+      "second-person",
+      "patient",
+      "anti-marketing",
+      "specific"
+    ],
+    "do_use": [
+      "Second-person address ('You return...', 'You bring a notebook...')",
+      "Sentence fragments. Used deliberately.",
+      "Concrete spec details as headlines (page counts, sitting length, run size, die type)",
+      "Designer/collaborator names in the first or second sentence, never the footer",
+      "Recurring objects: the candle, the notebook, the die, the kraft envelope",
+      "Plain-English mechanics — never jargon",
+      "Definition by negation ('not a fantasy game', 'no bonus PDFs')"
+    ],
+    "dont_use": [
+      "'Epic', 'adventure', 'quest', 'campaign', 'level up', 'XP', 'grind'",
+      "Fantasy iconography vocabulary (dragons, taverns, dungeons, wizards)",
+      "FOMO language ('limited edition', 'while supplies last', 'exclusive', 'members-only')",
+      "Exclamation points",
+      "Star ratings, quote pulls, 'as seen in' logo bars",
+      "Stock photography; any photography of faces",
+      "Hype launch vocabulary ('biggest', 'best ever', 'game-changer')"
+    ],
+    "sample_phrasings": [
+      "Light the wick. Open the journal. Roll the die.",
+      "This is not a fantasy game. It is a quiet game.",
+      "We don't make adventures. We make rooms.",
+      "Three hours. One sitting. One notebook.",
+      "You are the player and the protagonist. There is no GM.",
+      "Some prompts will ask you to stop and sit with them. Sit with them."
+    ]
+  },
+  "visual_identity": {
+    "colors": [
+      {
+        "name": "ink black",
+        "hex": "#1A1814"
+      },
+      {
+        "name": "candlelight cream",
+        "hex": "#F5EFE0"
+      },
+      {
+        "name": "ember rust",
+        "hex": "#A4441C"
+      }
+    ],
+    "typography": "Garamond-family serifs for body. A single brush-drawn display face for titles. Numbers always in old-style figures. Reads like a 1950s field journal.",
+    "imagery_style": "Single-color riso-print illustrations in two palettes: cream + rust on black, or rust on cream. Subjects are objects only — lit candles, open notebooks, hands holding pens or dice, weathered things, kraft envelopes. No faces, no digital art, no fantasy iconography, no stock dice-on-game-table shots. Hands may appear; people may not."
+  },
+  "messaging_pillars": [
+    {
+      "name": "Quietness as a feature, not a limitation",
+      "description": "The category is 'quiet game,' positioned against fantasy/epic conventions. Calm, contemplative play is the product — not a compromise.",
+      "example_uses": [
+        "Manifesto stories ('This is not a fantasy game. It is a quiet game.')",
+        "Ad copy that names what the brand refuses (no GM, no XP, no campaigns)"
+      ]
+    },
+    {
+      "name": "The book is the game",
+      "description": "Each title is one bound book under 64 pages, sold as a literary object. No DLC, no PDFs, no expansions. Production details (paper, ink, print run) are part of the pitch.",
+      "example_uses": [
+        "Behind-the-press reels naming the shop and operator",
+        "Spec-sheet headlines: '56 pages. One sitting. One d20.'",
+        "Subscription pitch built on physical mail in a kraft envelope"
+      ]
+    },
+    {
+      "name": "Journaling is the play",
+      "description": "Output of a session is a written artifact. The player is reader, writer, and protagonist. Prompts are the mechanic; the notebook is the save file.",
+      "example_uses": [
+        "Second-person product descriptions ('You bring a notebook and a single d20')",
+        "Reader-letter content treating the journal-after as the proof"
+      ]
+    },
+    {
+      "name": "Designer as author",
+      "description": "Designers are credited on the cover and named upfront in all marketing, like literary authors. Collaborators (print shops, press operators) are named too.",
+      "example_uses": [
+        "'Designed by Mira Hollett' in line 2 of every announcement",
+        "/designers page; print-room reels naming Yuki Tanaka at Risograph & Co."
+      ]
+    },
+    {
+      "name": "Reader correspondence as proof",
+      "description": "Long-form, full-page reader letters replace star ratings and quote pulls. Social proof is literary, not promotional.",
+      "example_uses": [
+        "/letters page and carousels of scanned letters",
+        "Ads that point to letters and say 'decide for yourself'"
+      ]
+    }
+  ],
+  "proven_patterns": {
+    "organic": [
+      "Single-sentence manifesto stories on flat ink-black backgrounds with an ember-rust underline",
+      "Product announcements that lead with designer name and spec sheet, not hype",
+      "Multi-slide carousels presenting full reader letters as content (highest-engagement format: 3,210 likes / 184 comments)",
+      "Behind-the-press reels with no narration — the sound of the press is the audio — naming the shop and operator",
+      "Object-as-subject riso illustrations (candle, notebook, die, envelope) with no people"
+    ],
+    "paid": [
+      "Spec-detail headlines ('A game about a lighthouse keeper. 56 pages. One sitting.')",
+      "Second-person body copy that walks through the play premise in three or four sentences",
+      "Definition-by-negation framing ('No bonus PDFs. No locked content.')",
+      "Anti-marketing trust moves ('decide for yourself whether the books are doing what we say they are doing')",
+      "Static riso-print creative — no motion, no models, no overlays. Title in old-style figures."
+    ]
+  },
+  "hooks_that_work": [
+    "[Concrete subject]. [Page count]. [Sitting length]. — e.g., 'A game about a lighthouse keeper. 56 pages. One sitting.'",
+    "'This is not a [expected category]. It is a [our category].'",
+    "'A reader in [city] wrote us [N] pages about playing.'",
+    "'[N] seconds inside [named print shop or collaborator].'",
+    "'[Cadence]. [What's in it]. [What's not in it].' — e.g., 'Four books a year. One new title, one out-of-print reprint.'",
+    "Second-person scene-setting: 'You return to a beacon that has been dark for thirty years.'"
+  ],
+  "ctas_that_work": [
+    "Read the first chapter",
+    "Order the book",
+    "Subscribe to The Long Table",
+    "Read the letters",
+    "Pre-order [title]"
+  ],
+  "do_not": [
+    "Never use 'epic,' 'adventure,' 'quest,' 'campaign,' 'level up,' 'XP,' or any video-game-borrowed verbs",
+    "Never show fantasy iconography (dragons, taverns, dungeons, wizard hats, swords)",
+    "Never use FOMO or scarcity language — 'run of 600' is allowed; 'limited edition!' is not",
+    "Never use stock photography, especially of dice or game tables",
+    "Never show faces in imagery; hands are acceptable",
+    "Never use exclamation points",
+    "Never flatten reader feedback into star ratings or quote pulls",
+    "Never bury the designer's name; it goes in line 1 or 2",
+    "Never offer 'exclusive,' 'members-only,' or PDF/digital bonuses",
+    "Never explain what a d20 or a solo RPG is — the reader knows or can find out"
+  ],
+  "open_questions": [
+    "How should we handle launches that genuinely have small print runs without slipping into FOMO? The 'run of 600' phrasing works — codify when and how to use scarcity-of-fact without scarcity-as-tactic.",
+    "Reader letters drive the highest organic engagement (3,210 likes). Should we develop a regular cadence for the /letters program — solicited responses, anniversary letters — without making it feel manufactured?",
+    "The guidelines forbid photography of faces, but the print-room reel uses photographic-quality imagery of hands and objects. Confirm: are riso-treated photographs acceptable as long as no face appears? (Working assumption: yes.)",
+    "Should we ever run video/Reels ads on Meta, or does the no-narration, press-as-audio aesthetic limit paid video to organic-only? Worth testing a single static-frame reel in paid placement.",
+    "The site references peer small-press games by name ('if you liked Notebook by the Lake'). Is there appetite for paid co-mentions or recommendation-style ads, and what's the editorial line for naming competitors?"
+  ]
+}
