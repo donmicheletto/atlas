@@ -32,11 +32,22 @@ You add a brand and feed atlas its materials — website URL, PDFs and brand-pac
 
 3. Configure your API key
 
-   ```bash
+   **On macOS / Linux:**
+```bash
    cp .env.example .env.local
-   ```
+```
 
-   Then open `.env.local` in your editor and paste your Anthropic API key after `ANTHROPIC_API_KEY=`.
+   **On Windows (Command Prompt):**
+```cmd
+   copy .env.example .env.local
+```
+
+   **On Windows (PowerShell):**
+```powershell
+   Copy-Item .env.example .env.local
+```
+
+   Then open `.env.local` in your editor and paste your Anthropic API key on the `ANTHROPIC_API_KEY=` line.
 
 4. (Optional) Seed the demo brand so you have something to look at before onboarding your own
 
